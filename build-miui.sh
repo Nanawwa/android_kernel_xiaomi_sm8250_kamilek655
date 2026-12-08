@@ -82,8 +82,8 @@ fi
 if [ "$1" == "continue" ]; then
     # 4.19 兼容补丁：KPM 的 access_ok 是三参数；MODULE_IMPORT_NS 在 4.19 不存在
 if [ $KSU_ENABLE -eq 1 ]; then
-    python3 tools/fix-kpm-419.py drivers/kernelsu/kpm/kpm.c || true
-    python3 tools/fix-ksu-api.py drivers/kernelsu/ksu.c || true
+    # python3 tools/fix-kpm-419.py (disabled: builtin branch handles 4.19)
+    # python3 tools/fix-ksu-api.py (disabled)
 fi
 
 make $MAKE_ARGS -j$(nproc)
@@ -117,7 +117,7 @@ echo "TARGET_DEVICE: $TARGET_DEVICE"
 
 if [ $KSU_ENABLE -eq 1 ]; then
     echo "KSU is enabled"
-    curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s d5be402710
+    curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/builtin/kernel/setup.sh" | bash
 else
     echo "KSU is disabled"
 fi
@@ -259,8 +259,8 @@ scripts/config --file out/.config \
 
 # 4.19 兼容补丁：KPM 的 access_ok 是三参数；MODULE_IMPORT_NS 在 4.19 不存在
 if [ $KSU_ENABLE -eq 1 ]; then
-    python3 tools/fix-kpm-419.py drivers/kernelsu/kpm/kpm.c || true
-    python3 tools/fix-ksu-api.py drivers/kernelsu/ksu.c || true
+    # python3 tools/fix-kpm-419.py (disabled: builtin branch handles 4.19)
+    # python3 tools/fix-ksu-api.py (disabled)
 fi
 
 make $MAKE_ARGS -j$(nproc)
