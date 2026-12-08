@@ -80,13 +80,7 @@ if [ "$1" == "j1" ]; then
 fi
 
 if [ "$1" == "continue" ]; then
-    # 4.19 兼容补丁：KPM 的 access_ok 是三参数；MODULE_IMPORT_NS 在 4.19 不存在
-if [ $KSU_ENABLE -eq 1 ]; then
-    # python3 tools/fix-kpm-419.py (disabled: builtin branch handles 4.19)
-    # python3 tools/fix-ksu-api.py (disabled)
-fi
-
-make $MAKE_ARGS -j$(nproc)
+    make $MAKE_ARGS -j$(nproc)
     exit
 fi
 
@@ -134,10 +128,7 @@ rm -rf anykernel/
 
 echo "Clone AnyKernel3 for packing kernel (repo: https://github.com/AstideLabs/AnyKernel3)"
 git clone https://github.com/osm0sis/AnyKernel3 -b master --single-branch --depth=1 anykernel
-# 适配 psyche（Xiaomi 12X）
 sed -i 's/^device\.name1=.*/device.name1=psyche/' anykernel/anykernel.sh
-sed -i 's/^device\.name2=.*/device.name2=2112123AC/' anykernel/anykernel.sh
-grep -n "^device.name" anykernel/anykernel.sh || true
 
 # ------------- Building for MIUI -------------
 
@@ -220,8 +211,7 @@ if [ $KSU_ENABLE -eq 1 ]; then
     -e KSU_SUSFS_OPEN_REDIRECT \
     -e KSU_SUSFS_SUS_MAP \
     -e KSU_MULTI_MANAGER_SUPPORT \
-    -e KPROBES \
-    -e KPM
+    -e KPROBES `n    -e KPM
 else
     scripts/config --file out/.config -d KSU
 fi
@@ -256,12 +246,6 @@ scripts/config --file out/.config \
     -e RTMM \
     -d REKERNEL \
     -d REKERNEL_NETWORK
-
-# 4.19 兼容补丁：KPM 的 access_ok 是三参数；MODULE_IMPORT_NS 在 4.19 不存在
-if [ $KSU_ENABLE -eq 1 ]; then
-    # python3 tools/fix-kpm-419.py (disabled: builtin branch handles 4.19)
-    # python3 tools/fix-ksu-api.py (disabled)
-fi
 
 make $MAKE_ARGS -j$(nproc)
 
