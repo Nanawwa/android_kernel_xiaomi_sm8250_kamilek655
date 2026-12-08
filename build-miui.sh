@@ -80,9 +80,10 @@ if [ "$1" == "j1" ]; then
 fi
 
 if [ "$1" == "continue" ]; then
-    # KPM 在 4.19 上 access_ok 是 3 参数，打兼容补丁
+    # 4.19 兼容补丁：KPM 的 access_ok 是三参数；MODULE_IMPORT_NS 在 4.19 不存在
 if [ $KSU_ENABLE -eq 1 ]; then
     python3 tools/fix-kpm-419.py drivers/kernelsu/kpm/kpm.c || true
+    python3 tools/fix-ksu-api.py drivers/kernelsu/ksu.c || true
 fi
 
 make $MAKE_ARGS -j$(nproc)
@@ -256,9 +257,10 @@ scripts/config --file out/.config \
     -d REKERNEL \
     -d REKERNEL_NETWORK
 
-# KPM 在 4.19 上 access_ok 是 3 参数，打兼容补丁
+# 4.19 兼容补丁：KPM 的 access_ok 是三参数；MODULE_IMPORT_NS 在 4.19 不存在
 if [ $KSU_ENABLE -eq 1 ]; then
     python3 tools/fix-kpm-419.py drivers/kernelsu/kpm/kpm.c || true
+    python3 tools/fix-ksu-api.py drivers/kernelsu/ksu.c || true
 fi
 
 make $MAKE_ARGS -j$(nproc)
