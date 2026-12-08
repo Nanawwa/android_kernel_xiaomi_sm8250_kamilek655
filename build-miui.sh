@@ -111,7 +111,7 @@ echo "TARGET_DEVICE: $TARGET_DEVICE"
 
 if [ $KSU_ENABLE -eq 1 ]; then
     echo "KSU is enabled"
-    curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash
+    curl -LSs "https://raw.githubusercontent.com/ReSukiSU/ReSukiSU/main/kernel/setup.sh" | bash
 else
     echo "KSU is disabled"
 fi
@@ -127,7 +127,11 @@ rm -rf out/
 rm -rf anykernel/
 
 echo "Clone AnyKernel3 for packing kernel (repo: https://github.com/AstideLabs/AnyKernel3)"
-git clone https://github.com/AstideLabs/AnyKernel3 -b master --single-branch --depth=1 anykernel
+git clone https://github.com/osm0sis/AnyKernel3 -b master --single-branch --depth=1 anykernel
+# 适配 psyche（Xiaomi 12X）
+sed -i 's/^device\.name1=.*/device.name1=psyche/' anykernel/anykernel.sh
+sed -i 's/^device\.name2=.*/device.name2=2112123AC/' anykernel/anykernel.sh
+grep -n "^device.name" anykernel/anykernel.sh || true
 
 # ------------- Building for MIUI -------------
 
@@ -210,7 +214,6 @@ if [ $KSU_ENABLE -eq 1 ]; then
     -e KSU_SUSFS_OPEN_REDIRECT \
     -e KSU_SUSFS_SUS_MAP \
     -e KSU_MULTI_MANAGER_SUPPORT \
-    -e KPROBES \
     -e KPM
 else
     scripts/config --file out/.config -d KSU
