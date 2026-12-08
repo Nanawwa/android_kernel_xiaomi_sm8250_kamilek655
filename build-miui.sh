@@ -112,8 +112,6 @@ echo "TARGET_DEVICE: $TARGET_DEVICE"
 if [ $KSU_ENABLE -eq 1 ]; then
     echo "KSU is enabled"
     curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s d5be402710
-    # 树内 SUSFS 是 v2.1.0，缺少新版 KSU 引用的 UID_FILTER 接口；摘掉这两个 case 以通过编译
-    python3 tools/fix-susfs-abi.py KernelSU/kernel/supercall/dispatch.c
 else
     echo "KSU is disabled"
 fi
